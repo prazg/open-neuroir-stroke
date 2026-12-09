@@ -1,0 +1,20 @@
+{
+  "name": "OpenNeuroIR-Stroke — Acute Stroke EVT Triage, Catheter Sizing & Angio Console",
+  "short_name": "OpenNeuroIR-Stroke",
+  "description": "Zero-build, zero-PHI, offline-first GitHub Pages PWA for NCCT ASPECTS/pc-ASPECTS, Net Water Uptake (NWU %), SELECT2/DAWN/CLEAR EVT triage, CTA collaterals, Clot Burden Score, aspiration/stent-retriever sizing, live angio-suite stopwatch, territory-weighted eTICI grading, bridging thrombolysis dosing, and post-EVT hemodynamic protocols.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#070d18",
+  "theme_color": "#070d18",
+  "categories": ["medical", "education", "utilities"],
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

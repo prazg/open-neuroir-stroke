@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenNeuroIR-Stroke — Acute Stroke EVT Triage, Catheter Sizing &amp; Angio Console</title>
+  <meta
+    name="description"
+    content="Zero-build, zero-PHI, offline-first GitHub Pages PWA for NCCT ASPECTS/pc-ASPECTS, Net Water Uptake (NWU %), SELECT2/DAWN/CLEAR EVT triage, CTA collaterals, Clot Burden Score, aspiration catheter &amp; stent-retriever sizing, live angio-suite timer, eTICI grading, bridging thrombolysis dosing, and post-EVT hemodynamic protocols."
+  />
+  <meta name="author" content="Dr Prajwal Ghimire" />
+  <meta name="theme-color" content="#070d18" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-workspace">Skip to main workspace</a>
+
+  <!-- Persistent Suite Ribbon (.prazg-suite-bar) -->
+  <nav id="suite-bar" class="prazg-suite-bar no-print" aria-label="PrazG Open-Science Suite Navigation">
+    <div class="suite-bar-inner">
+      <a href="https://prazg.github.io/" class="suite-brand" target="_blank" rel="noopener noreferrer">
+        <span class="suite-brand-dot" aria-hidden="true"></span>
+        <span>prazg.github.io <span class="suite-brand-sub">· Central Observatory</span></span>
+      </a>
+
+      <div class="suite-nav-links">
+        <a class="suite-nav-link" href="https://prazg.github.io/open-neurophys/" target="_blank" rel="noopener noreferrer">OpenNeuroPhys</a>
+        <a class="suite-nav-link" href="https://prazg.github.io/open-awake-map/" target="_blank" rel="noopener noreferrer">OpenAwakeMap</a>
+        <a class="suite-nav-link" href="https://prazg.github.io/open-cranio-plan/" target="_blank" rel="noopener noreferrer">OpenCranioPlan</a>
+        <a class="suite-nav-link" href="https://prazg.github.io/neurocorridor-3d/" target="_blank" rel="noopener noreferrer">NeuroCorridor-3D</a>
+        <a class="suite-nav-link" href="#references-section">Evidence (10 PMIDs)</a>
+      </div>
+
+      <div class="suite-bar-actions">
+        <span class="suite-samd-pill" title="Research &amp; Educational Software — Not a Medical Device">Non-SaMD · Zero-PHI</span>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle-btn"
+          aria-pressed="false"
+          aria-label="Switch to light ivory-slate theme"
+        >
+          <span id="theme-toggle-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" />
+              <line x1="12" y1="2" x2="12" y2="4.5" />
+              <line x1="12" y1="19.5" x2="12" y2="22" />
+              <line x1="4.9" y1="4.9" x2="6.7" y2="6.7" />
+              <line x1="17.3" y1="17.3" x2="19.1" y2="19.1" />
+              <line x1="2" y1="12" x2="4.5" y2="12" />
+              <line x1="19.5" y1="12" x2="22" y2="12" />
+              <line x1="4.9" y1="19.1" x2="6.7" y2="17.3" />
+              <line x1="17.3" y1="6.7" x2="19.1" y2="4.9" />
+            </svg>
+          </span>
+          <span id="theme-toggle-label">Light Theme</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Masthead -->
+  <header class="hero-header no-print">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-overline">Open-Access Neurointerventional Stroke &amp; Endovascular Thrombectomy PWA</div>
+        <h1 class="hero-title">OpenNeuroIR-Stroke — EVT Triage, Catheter Sizing &amp; Angio Console</h1>
+        <p class="hero-subtitle">
+          Zero-upload NCCT <strong>ASPECTS / pc-ASPECTS</strong> &amp; <strong>Net Water Uptake (NWU %)</strong>, <strong>SELECT2 / DAWN / CTP-free CLEAR</strong> EVT routing, <strong>Tan CTA Collateral &amp; Clot Burden Score</strong>, aortic arch + aspiration catheter CVR / Poiseuille flow &amp; stent-retriever matching, live angio-suite stopwatch, territory-weighted <strong>eTICI</strong> grader, and bridging IVT / post-EVT SBP protocol.
+        </p>
+      </div>
+
+      <div class="case-bar-card">
+        <div class="case-bar-row">
+          <div class="field-group">
+            <label for="case-id-input" class="field-label">De-Identified Case ID (Zero-PHI — Never Enter Patient Name)</label>
+            <input id="case-id-input" class="input-control" type="text" value="EVT-2026-01" autocomplete="off" spellcheck="false" />
+          </div>
+          <button type="button" id="print-report-btn" class="btn-primary">Print Angio/EVT Report</button>
+        </div>
+        <div class="btn-row">
+          <span class="badge badge--emerald">100% Browser-Local</span>
+          <span class="badge badge--cyan">Offline PWA Ready</span>
+          <span class="badge badge--amber">Keyboard Tabs 1–3</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Workspace Tabs Bar -->
+  <nav class="tabs-nav no-print" aria-label="OpenNeuroIR-Stroke Modules">
+    <div class="container">
+      <div class="tabs-list" role="tablist">
+        <button type="button" id="tab-btn-1" class="tab-btn" role="tab" aria-selected="true" aria-controls="tab-panel-1" data-tab="1">
+          <span class="tab-num">01</span><span>NCCT ASPECTS, NWU &amp; EVT Triage</span>
+        </button>
+        <button type="button" id="tab-btn-2" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-panel-2" data-tab="2">
+          <span class="tab-num">02</span><span>CTA Collaterals, CBS &amp; Catheter Sizing</span>
+        </button>
+        <button type="button" id="tab-btn-3" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-panel-3" data-tab="3">
+          <span class="tab-num">03</span><span>Angio Timer, eTICI, Bridging &amp; Post-EVT</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main id="main-workspace" class="no-print">
+    <div class="container">
+      <!-- TAB 1: Zero-Upload NCCT ASPECTS / pc-ASPECTS, NWU % &amp; EVT Triage -->
+      <section id="tab-panel-1" class="tab-panel stack-md" role="tabpanel" aria-labelledby="tab-btn-1">
+        <div class="section-card stack-sm">
+          <div class="btn-row" style="justify-content: space-between;">
+            <h2 style="margin:0;">1. Synthetic NCCT LVO Phantoms &amp; Local Zero-Upload NCCT Slice Bench</h2>
+            <div class="btn-row">
+              <button type="button" id="aspects-clear-btn" class="btn-secondary">Reset All Regions (10/10)</button>
+            </div>
+          </div>
+          <div id="ncct-phantom-grid" class="preset-chip-grid" role="group" aria-label="Synthetic NCCT LVO Phantoms"></div>
+        </div>
+
+        <div class="grid-asymmetric">
+          <!-- Left: Interactive ASPECTS / pc-ASPECTS Map + Region Toggle Pills -->
+          <div class="section-card stack-sm">
+            <div class="grid-3">
+              <div class="field-group">
+                <label for="aspects-mode-select" class="field-label">Scoring Topology</label>
+                <select id="aspects-mode-select" class="select-control">
+                  <option value="aspects">Anterior MCA ASPECTS (Barber 2000)</option>
+                  <option value="pc-aspects">Posterior pc-ASPECTS (Puetz 2008)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="aspects-side-select" class="field-label">Affected Hemisphere</label>
+                <select id="aspects-side-select" class="select-control">
+                  <option value="left">Left Hemisphere (Radiological Right)</option>
+                  <option value="right">Right Hemisphere (Radiological Left)</option>
+                </select>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Computed Score</div>
+                <div id="aspects-score-val" class="kpi-tile-val">9 / 10</div>
+              </div>
+            </div>
+
+            <div id="aspects-svg-container" class="svg-frame"></div>
+
+            <div>
+              <div class="field-label" style="margin-bottom:0.35rem;">Click Anatomical Regions (SVG Above or Toggle Chips Below)</div>
+              <div id="aspects-region-chips" class="region-chip-grid" role="group" aria-label="ASPECTS Region Toggles"></div>
+            </div>
+
+            <div id="aspects-tier-banner" class="alert-box alert-box--ok"></div>
+          </div>
+
+          <!-- Right: Local NCCT Uploader + NWU % Calculator -->
+          <div class="stack-md">
+            <div class="section-card stack-sm">
+              <h3>Net Water Uptake (NWU %) &amp; Zero-Upload NCCT Viewport</h3>
+              <div class="grid-2">
+                <div class="field-group">
+                  <label for="ncct-file-input" class="field-label">Load Local NCCT Slice Image (Zero Upload)</label>
+                  <input id="ncct-file-input" class="input-control" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" />
+                </div>
+                <div class="field-group">
+                  <label for="ncct-window-select" class="field-label">CT Window / Contrast</label>
+                  <select id="ncct-window-select" class="select-control">
+                    <option value="stroke-w40">Stroke Narrow Window (W40 / L35)</option>
+                    <option value="brain-w80">Standard Brain Window (W80 / L35)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="canvas-frame">
+                <canvas id="ncct-canvas" width="440" height="300" aria-label="Zero-upload NCCT phantom and ROI canvas"></canvas>
+              </div>
+              <div id="ncct-probe-readout" class="code-summary">Click canvas to sample ROI attenuation / intensity.</div>
+
+              <div class="grid-2">
+                <div class="field-group">
+                  <label for="nwu-hu-isch" class="field-label">Ischemic ROI Density (HU)</label>
+                  <input id="nwu-hu-isch" class="input-control" type="number" min="10" max="60" step="0.1" value="34.5" />
+                </div>
+                <div class="field-group">
+                  <label for="nwu-hu-contra" class="field-label">Contralateral Mirror ROI (HU)</label>
+                  <input id="nwu-hu-contra" class="input-control" type="number" min="15" max="65" step="0.1" value="36.0" />
+                </div>
+              </div>
+
+              <div class="kpi-strip">
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">Delta HU</div>
+                  <div id="nwu-delta-val" class="kpi-tile-val">1.5 HU</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">NWU %</div>
+                  <div id="nwu-pct-val" class="kpi-tile-val">4.2%</div>
+                </div>
+                <div class="kpi-tile" style="grid-column: span 2;">
+                  <div class="kpi-tile-label">Edema / HT Risk</div>
+                  <div id="nwu-risk-val" class="kpi-tile-val" style="font-size:0.9rem;">LOW EDEMA</div>
+                </div>
+              </div>
+              <div id="nwu-alert-box" class="alert-box"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EVT Eligibility Router -->
+        <div class="section-card stack-sm">
+          <h2>2023–2024 Large-Core (SELECT2) &amp; 6–24 h Late-Window (DAWN / CTP-Free CLEAR) EVT Router</h2>
+          <div class="grid-3">
+            <div class="field-group">
+              <label for="triage-lkw-input" class="field-label">Last Known Well (Hours)</label>
+              <input id="triage-lkw-input" class="input-control" type="number" min="0.5" max="48" step="0.5" value="2.5" />
+            </div>
+            <div class="field-group">
+              <label for="triage-age-input" class="field-label">Age (Years)</label>
+              <input id="triage-age-input" class="input-control" type="number" min="18" max="105" step="1" value="66" />
+            </div>
+            <div class="field-group">
+              <label for="triage-nihss-input" class="field-label">Baseline NIHSS (0–42)</label>
+              <input id="triage-nihss-input" class="input-control" type="number" min="0" max="42" step="1" value="16" />
+            </div>
+            <div class="field-group">
+              <label for="triage-mrs-select" class="field-label">Pre-Stroke mRS</label>
+              <select id="triage-mrs-select" class="select-control">
+                <option value="0">0 (No symptoms)</option>
+                <option value="1">1 (No significant disability)</option>
+                <option value="2">2 (Slight disability)</option>
+                <option value="3">3 (Moderate disability)</option>
+                <option value="4">4 (Moderately severe)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="triage-occlusion-select" class="field-label">Target Occlusion Site</label>
+              <select id="triage-occlusion-select" class="select-control">
+                <option value="M1">M1 MCA Mainstem</option>
+                <option value="ICA-T">ICA Terminus (ICA-T)</option>
+                <option value="M2-MeVO">M2 Division (MeVO)</option>
+                <option value="Basilar">Basilar Artery</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="triage-perfusion-select" class="field-label">Perfusion / Core Selection Mode</label>
+              <select id="triage-perfusion-select" class="select-control">
+                <option value="ctp">CTP / DWI Core Volume Available</option>
+                <option value="ncct-only">CTP-Free / LMIC NCCT + CTA Collateral Mode (CLEAR)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field-group">
+              <label for="triage-core-input" class="field-label">CTP / DWI Ischemic Core Volume (mL) [When CTP Mode Selected]</label>
+              <input id="triage-core-input" class="input-control" type="number" min="0" max="300" step="1" value="14" />
+            </div>
+            <div class="field-group">
+              <label for="triage-collateral-select" class="field-label">CTA Collateral Grade (Synced with Tab 2)</label>
+              <select id="triage-collateral-select" class="select-control">
+                <option value="3">Grade 3 — 100% Symmetric Collaterals</option>
+                <option value="2" selected="selected">Grade 2 — Good Collaterals (&gt; 50%)</option>
+                <option value="1">Grade 1 — Poor Collaterals (&lt;= 50%)</option>
+                <option value="0">Grade 0 — Absent Collaterals (0%)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="triage-result-banner" class="alert-box">
+            <div class="btn-row" style="justify-content: space-between; margin-bottom:0.35rem;">
+              <strong id="triage-status-title">EVT Triage Decision</strong>
+              <span id="triage-pathway-badge" class="badge badge--cyan">Pathway</span>
+            </div>
+            <p id="triage-summary-text" style="margin:0 0 0.5rem;"></p>
+            <ul id="triage-actions-list" class="check-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CTA Collateral / Clot-Burden Mapper &amp; Catheter / Stent-Retriever Sizing -->
+      <section id="tab-panel-2" class="tab-panel stack-md" role="tabpanel" aria-labelledby="tab-btn-2" hidden>
+        <div class="grid-asymmetric">
+          <!-- Left: CTA Collateral + CBS Interactive Mapper -->
+          <div class="section-card stack-sm">
+            <h2>CTA Collateral Score (Tan 0–3) &amp; Clot Burden Score (CBS 0–10)</h2>
+            <div class="field-group">
+              <label for="collateral-grade-select" class="field-label">Tan / Menon CTA Collateral Score</label>
+              <select id="collateral-grade-select" class="select-control">
+                <option value="3">Grade 3 — 100% Symmetric Pial Collateral Filling</option>
+                <option value="2" selected="selected">Grade 2 — &gt; 50% and &lt; 100% Filling (Good)</option>
+                <option value="1">Grade 1 — &gt; 0% and &lt;= 50% Filling (Poor)</option>
+                <option value="0">Grade 0 — 0% Absent Collaterals</option>
+              </select>
+            </div>
+            <div id="collateral-alert-box" class="alert-box"></div>
+
+            <div class="btn-row" style="justify-content: space-between;">
+              <h3 style="margin:0;">Clot Burden Score Arterial Map (Click Occluded Segments)</h3>
+              <span class="badge badge--rose">CBS: <strong id="cbs-score-badge">6 / 10</strong></span>
+            </div>
+
+            <div id="cbs-svg-container" class="svg-frame"></div>
+
+            <div id="cbs-segment-checks" class="region-chip-grid" role="group" aria-label="Clot Burden Score Segments"></div>
+            <div id="cbs-alert-box" class="alert-box"></div>
+          </div>
+
+          <!-- Right: Arch Access + Target Vessel -> Catheter Sizing -->
+          <div class="stack-md">
+            <div class="section-card stack-sm">
+              <h3>Aortic Arch Tortuosity &amp; Vascular Access Route</h3>
+              <div class="grid-3">
+                <div class="field-group">
+                  <label for="arch-type-select" class="field-label">Aortic Arch Type</label>
+                  <select id="arch-type-select" class="select-control">
+                    <option value="type-1">Type I Arch (&lt; 1x LCCA)</option>
+                    <option value="type-2">Type II Arch (1–2x LCCA)</option>
+                    <option value="type-3">Type III Arch (&gt; 2x LCCA)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="access-route-select" class="field-label">Primary Arterial Access</label>
+                  <select id="access-route-select" class="select-control">
+                    <option value="transfemoral">Transfemoral (TFA)</option>
+                    <option value="transradial">Transradial (TRA)</option>
+                  </select>
+                </div>
+                <div class="field-group" style="align-self:end;">
+                  <label class="check-item"><input type="checkbox" id="arch-bovine-check" /> Bovine Arch Origin</label>
+                </div>
+              </div>
+              <div id="arch-alert-box" class="alert-box"></div>
+            </div>
+
+            <div class="section-card stack-sm">
+              <h3>Target Vessel Inner-Diameter &amp; Aspiration / Stent-Retriever Matcher</h3>
+              <div class="grid-3">
+                <div class="field-group">
+                  <label for="vessel-target-select" class="field-label">Target Vessel</label>
+                  <select id="vessel-target-select" class="select-control">
+                    <option value="ICA-T">ICA-T (3.5 mm nominal)</option>
+                    <option value="M1" selected="selected">M1 MCA (2.5 mm nominal)</option>
+                    <option value="M2-MeVO">M2-MeVO (1.6 mm nominal)</option>
+                    <option value="Basilar">Basilar (3.2 mm nominal)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="vessel-diam-range" class="field-label">Vessel ID: <strong id="vessel-diam-label">2.5 mm</strong></label>
+                  <input id="vessel-diam-range" class="range-control" type="range" min="1.1" max="4.4" step="0.1" value="2.5" />
+                </div>
+                <div class="field-group">
+                  <label for="catheter-id-select" class="field-label">Aspiration Catheter ID</label>
+                  <select id="catheter-id-select" class="select-control"></select>
+                </div>
+              </div>
+
+              <div class="kpi-strip">
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">CVR (ID / Vessel)</div>
+                  <div id="sizing-cvr-val" class="kpi-tile-val">0.69</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">OD / Vessel</div>
+                  <div id="sizing-od-val" class="kpi-tile-val">0.83</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">Poiseuille Flow</div>
+                  <div id="sizing-flow-val" class="kpi-tile-val">2.34x</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">Stent-Retriever</div>
+                  <div id="sizing-sr-val" class="kpi-tile-val" style="font-size:0.9rem;">4.0 x 20-30 mm</div>
+                </div>
+              </div>
+
+              <div id="arch-catheter-svg-container" class="svg-frame"></div>
+              <div id="sizing-alert-box" class="alert-box"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Live Biphasic Angio-Suite Timer, eTICI Grader, Bridging IVT &amp; Post-EVT -->
+      <section id="tab-panel-3" class="tab-panel stack-md" role="tabpanel" aria-labelledby="tab-btn-3" hidden>
+        <!-- Angio Timer Bar -->
+        <div class="section-card stack-sm">
+          <div class="btn-row" style="justify-content: space-between;">
+            <div>
+              <h2 style="margin:0;">Live Biphasic Angio-Suite Timer &amp; Workflow Milestones</h2>
+              <div class="stopwatch-display" id="angio-live-clock" aria-live="off">00:00</div>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="timer-start-btn" class="btn-primary">Start Clock</button>
+              <button type="button" id="timer-stamp-btn" class="btn-secondary">Stamp Next Milestone</button>
+              <button type="button" id="timer-demo-btn" class="btn-secondary">Load Benchmark EVT Run</button>
+              <button type="button" id="timer-reset-btn" class="btn-danger">Reset Timer</button>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field-group">
+              <label for="ms-ct-min" class="field-label">Door-to-CT (min) [Target &lt;= 15]</label>
+              <input id="ms-ct-min" class="input-control" type="number" min="0" max="300" step="1" value="12" />
+            </div>
+            <div class="field-group">
+              <label for="ms-needle-min" class="field-label">Door-to-Needle (min) [Target &lt;= 30]</label>
+              <input id="ms-needle-min" class="input-control" type="number" min="0" max="300" step="1" value="24" />
+            </div>
+            <div class="field-group">
+              <label for="ms-puncture-min" class="field-label">Door-to-Puncture (min) [Target &lt;= 60]</label>
+              <input id="ms-puncture-min" class="input-control" type="number" min="0" max="300" step="1" value="48" />
+            </div>
+            <div class="field-group">
+              <label for="ms-clot-min" class="field-label">Door-to-Clot Contact (min)</label>
+              <input id="ms-clot-min" class="input-control" type="number" min="0" max="360" step="1" value="59" />
+            </div>
+            <div class="field-group">
+              <label for="ms-recan-min" class="field-label">Door-to-Recanalization (min)</label>
+              <input id="ms-recan-min" class="input-control" type="number" min="0" max="420" step="1" value="71" />
+            </div>
+            <div class="field-group">
+              <label for="evt-passes-select" class="field-label">Thrombectomy Passes</label>
+              <select id="evt-passes-select" class="select-control">
+                <option value="1" selected="selected">1 Pass (First-Pass Effect Candidate)</option>
+                <option value="2">2 Passes</option>
+                <option value="3">3 Passes</option>
+                <option value="4">4+ Passes (Rescue / Stenting Check)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="angio-timing-kpis" class="kpi-strip"></div>
+        </div>
+
+        <div class="grid-asymmetric">
+          <!-- Territory-Weighted eTICI Graphical Grader -->
+          <div class="section-card stack-sm">
+            <div class="btn-row" style="justify-content: space-between;">
+              <h3 style="margin:0;">Territory-Weighted eTICI Reperfusion Grader</h3>
+              <span id="etici-grade-badge" class="badge badge--emerald">eTICI 2c (90%)</span>
+            </div>
+
+            <div class="btn-row" id="etici-preset-row" role="group" aria-label="eTICI Grade Presets">
+              <button type="button" class="btn-secondary" data-etici-preset="0">0</button>
+              <button type="button" class="btn-secondary" data-etici-preset="1">1</button>
+              <button type="button" class="btn-secondary" data-etici-preset="2a">2a</button>
+              <button type="button" class="btn-secondary" data-etici-preset="2b50">2b50</button>
+              <button type="button" class="btn-secondary" data-etici-preset="2b67">2b67</button>
+              <button type="button" class="btn-secondary" data-etici-preset="2c">2c</button>
+              <button type="button" class="btn-secondary" data-etici-preset="3">3</button>
+            </div>
+
+            <div id="etici-svg-container" class="svg-frame"></div>
+            <div id="etici-sector-checks" class="region-chip-grid" role="group" aria-label="eTICI Vascular Territory Sectors"></div>
+            <div id="etici-summary-box" class="alert-box"></div>
+          </div>
+
+          <!-- Bridging IVT Calculator + Post-EVT SBP &amp; Rescue Protocol -->
+          <div class="stack-md">
+            <div class="section-card stack-sm">
+              <h3>Weight-Dosed Bridging IV Thrombolysis (AcT / AHA)</h3>
+              <div class="grid-3">
+                <div class="field-group">
+                  <label for="ivt-weight-input" class="field-label">Estimated Weight (kg)</label>
+                  <input id="ivt-weight-input" class="input-control" type="number" min="35" max="200" step="1" value="76" />
+                </div>
+                <div class="field-group">
+                  <label for="ivt-agent-select" class="field-label">Thrombolytic Agent</label>
+                  <select id="ivt-agent-select" class="select-control">
+                    <option value="tenecteplase" selected="selected">Tenecteplase (0.25 mg/kg, max 25 mg)</option>
+                    <option value="alteplase">Alteplase (0.9 mg/kg, max 90 mg)</option>
+                  </select>
+                </div>
+                <div class="field-group" style="align-self:end;">
+                  <label class="check-item"><input type="checkbox" id="ivt-eligible-check" checked="checked" /> IVT Administered (&lt;= 4.5 h)</label>
+                </div>
+              </div>
+              <div id="ivt-dosing-box" class="alert-box"></div>
+            </div>
+
+            <div class="section-card stack-sm">
+              <h3>eTICI-Stratified Post-EVT SBP Target &amp; NeuroIR Rescue Protocol</h3>
+              <div id="post-evt-sbp-box" class="alert-box"></div>
+              <ul id="post-evt-checklist" class="check-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Verified Clinical Evidence Band -->
+      <section id="references-section" class="references-band" aria-labelledby="refs-heading">
+        <h2 id="refs-heading" style="margin-top:0;">Verified Peer-Reviewed Evidence Base (10 PubMed Citations)</h2>
+        <div id="references-grid" class="ref-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- B&amp;W Printable Angio / EVT Report (@media print) -->
+  <section id="printable-report" aria-label="Printable Angio and EVT Sign-Out Report"></section>
+
+  <!-- Footer -->
+  <footer class="portal-footer no-print">
+    <div class="container">
+      <strong>OpenNeuroIR-Stroke — Non-SaMD Educational &amp; Open-Science Neurointerventional Co-Pilot</strong> ·
+      Part of <a href="https://prazg.github.io/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);">prazg.github.io</a> ·
+      MIT License © 2026 Dr Prajwal Ghimire · Zero external CDNs · Zero patient data stored or transmitted.
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
