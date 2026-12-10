@@ -646,6 +646,13 @@ def main() -> int:
         f"Missing PMIDs: {missing_pmids}",
     )
 
+    check(
+        "else if (mrs === 2)" in triage_src
+        and "Pre-stroke mRS 2" in triage_src,
+        "Pre-stroke mRS 2 pragmatic AHA/ESO explanatory flag verified in evaluateEvtTriage",
+        "Pre-stroke mRS 2 silently excluded without explanatory flag",
+    )
+
     print("\n" + "=" * 78)
     if failures:
         print(f"VERIFICATION FAILED: {len(failures)} check(s) failed, {passed} passed.")

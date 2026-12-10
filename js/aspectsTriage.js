@@ -263,6 +263,8 @@ export function evaluateEvtTriage({
 
   if (mrs > 2) {
     flags.push(`Pre-stroke mRS ${mrs} exceeds standard Level-1 trial inclusion (mRS 0-1; individualized compassionate/pragmatic review).`);
+  } else if (mrs === 2) {
+    flags.push('Pre-stroke mRS 2 (mild baseline disability): outside strict Level-1 RCT inclusion (mRS 0-1), though AHA/ESO pragmatic guidelines permit individualized EVT review when salvageable penumbra is substantial.');
   }
   if (nihss < 6) {
     flags.push(`NIHSS ${nihss} < 6: evaluate disabling deficit (aphasia, hemianopia, dominant hand weakness) vs mild non-disabling deficit.`);
